@@ -1,0 +1,330 @@
+// ------------------------------------
+// Components > Landing Page
+// ------------------------------------
+
+.landing-container {
+  min-height: 100vh;
+  background-color: var(--color-background-primary);
+  color: var(--color-text-primary);
+}
+
+// Hero Section
+.hero-section {
+  text-align: center;
+  padding: var(--space-48) var(--space-24) var(--space-16);
+  background-color: var(--color-background-primary);
+  
+  @include mq($from: tablet) {
+    padding: var(--space-64) var(--space-32) var(--space-24);
+  }
+  
+  .logo {
+    margin-bottom: var(--space-32);
+    
+    a {
+      display: inline-block;
+    }
+    
+    img {
+      max-height: 60px;
+      width: auto;
+      
+      @include mq($from: tablet) {
+        max-height: 80px;
+      }
+    }
+  }
+  
+  h1 {
+    @include font($family: standfirst, $scale: 6, $line-height: tight);
+    color: var(--color-text-primary);
+    margin: 0;
+    
+    @include mq($from: tablet) {
+      @include font($scale: 7, $line-height: tight);
+    }
+    
+    @include mq($from: desktop) {
+      @include font($scale: 8, $line-height: tight);
+    }
+  }
+}
+
+// Main Content Section
+.main-content {
+  padding: var(--space-32) var(--space-24);
+  max-width: 1200px;
+  margin: 0 auto;
+  
+  @include mq($from: tablet) {
+    padding: var(--space-48) var(--space-32);
+  }
+  
+  @include mq($from: desktop) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-64);
+    align-items: start;
+  }
+}
+
+.content-left {
+  @include mq($until: desktop) {
+    margin-bottom: var(--space-48);
+  }
+}
+
+.content-right {
+  @include mq($until: desktop) {
+    order: -1;
+    margin-bottom: var(--space-32);
+  }
+}
+
+.about-text {
+  @include font($family: serif, $scale: body-copy);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-32);
+  
+  p {
+    margin-bottom: var(--space-16);
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// Signup Form
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 400px;
+  border: 2px solid var(--color-border-secondary);
+  border-radius: 0;
+  overflow: hidden;
+  
+  @include mq($from: tablet) {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  
+  input[type="email"] {
+    flex: 1;
+    padding: var(--space-12) var(--space-16);
+    border: none;
+    background-color: var(--color-white);
+    @include font($family: meta, $scale: 1);
+    color: var(--color-text-primary);
+    
+    &:focus {
+      outline: none;
+    }
+    
+    &::placeholder {
+      color: var(--color-text-secondary);
+    }
+  }
+  
+  button[type="submit"] {
+    @extend .c-btn;
+    @extend .c-btn--black;
+    white-space: nowrap;
+    min-width: fit-content;
+    border-radius: 0;
+    border: none;
+    
+    @include mq($until: tablet) {
+      width: 100%;
+    }
+  }
+}
+
+.status-container {
+  margin-top: var(--space-16);
+  max-width: 400px;
+  
+  p {
+    @include font($family: meta, $scale: 0);
+    margin: 0;
+    padding: var(--space-8) var(--space-12);
+    border-radius: var(--space-4);
+    display: none;
+    
+    &.loading {
+      background-color: var(--color-brand-yellow);
+      color: var(--color-text-primary);
+      display: block;
+    }
+    
+    &.success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    &.error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+  }
+}
+
+// Feature Image
+.feature-image {
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--space-8);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+}
+
+// Bottom Content Section
+.bottom-content {
+  background-color: var(--color-background-secondary);
+  padding: var(--space-48) var(--space-24);
+  
+  @include mq($from: tablet) {
+    padding: var(--space-64) var(--space-32);
+  }
+}
+
+.bottom-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  
+  @include mq($from: desktop) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-64);
+  }
+}
+
+// Testimonials
+.testimonials {
+  @include mq($until: desktop) {
+    margin-bottom: var(--space-48);
+  }
+  
+  .quote {
+    background-color: var(--color-white);
+    padding: var(--space-24);
+    border-radius: var(--space-8);
+    margin-bottom: var(--space-24);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+    
+    p {
+      @include font($family: serif, $scale: 1, $style: italic);
+      color: var(--color-text-primary);
+      margin: 0 0 var(--space-12) 0;
+      
+      @include mq($from: tablet) {
+        @include font($scale: 2);
+      }
+    }
+    
+    .author {
+      @include font($family: meta, $scale: 0, $weight: bold);
+      color: var(--color-text-secondary);
+      
+      &:before {
+        content: "— ";
+      }
+    }
+  }
+}
+
+// Latest Posts
+.latest-posts {
+  .posts-grid {
+    display: grid;
+    gap: var(--space-24);
+    
+    @include mq($from: tablet) {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+  }
+  
+  .post-card {
+    display: block;
+    background-color: var(--color-white);
+    border-radius: var(--space-8);
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-decoration: none;
+    color: inherit;
+    
+    @include attention() {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+  }
+  
+  .post-image {
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.2s ease;
+    }
+    
+    .post-card:hover & img {
+      transform: scale(1.05);
+    }
+  }
+  
+  .post-content {
+    padding: var(--space-20);
+    
+    h3 {
+      @include font($family: standfirst, $scale: 2, $line-height: tight);
+      color: var(--color-text-primary);
+      margin: 0 0 var(--space-8) 0;
+      
+      @include mq($from: tablet) {
+        @include font($scale: 3);
+      }
+    }
+    
+    .post-author {
+      @include font($family: meta, $scale: 0, $weight: medium);
+      color: var(--color-text-secondary);
+    }
+  }
+}
+
+// Form states for Ghost members
+.signup-form {
+  &[data-members-form] {
+    + .status-container {
+      .loading,
+      .success,
+      .error {
+        display: none;
+      }
+    }
+    
+    &.loading + .status-container .loading {
+      display: block;
+    }
+    
+    &.success + .status-container .success {
+      display: block;
+    }
+    
+    &.error + .status-container .error {
+      display: block;
+    }
+  }
+}

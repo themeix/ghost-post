@@ -1,0 +1,110 @@
+// ------------------------------------
+// Components > Post
+// ------------------------------------
+
+// 1. Centered byline and date with yellow dot
+.c-post-meta {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-16);
+  
+  &__content {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+  }
+  
+  &__dot {
+    color: var(--color-brand-yellow);
+    font-size: 1.5em;
+    line-height: 0;
+    margin: 0 var(--space-4);
+  }
+  
+  &__comment-link {
+    margin-left: var(--space-8);
+    display: flex;
+    align-items: center;
+    
+    a {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      text-decoration: none;
+      color: inherit;
+      
+      img {
+        width: 20px;
+        height: 22px;
+      }
+    }
+  }
+}
+
+// 2. Headline styling
+.c-post-headline {
+  font-size: var(--font-size-scale-8);
+  line-height: 1.1;
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  margin-bottom: var(--space-24);
+  font-family: var(--font-family-sansSerif);
+  
+  @include mq($from: tablet) {
+    font-size: var(--font-size-scale-9);
+  }
+  
+  @include mq($from: desktop) {
+    font-size: var(--font-size-scale-9);
+  }
+}
+
+// 3. Horn SVG styling
+.c-post-horn {
+  width: 100px;
+  height: auto;
+  margin: 0 auto var(--space-24);
+  
+  @include mq($from: tablet) {
+    width: 120px;
+  }
+  
+  svg {
+    fill: var(--color-brand-yellow);
+  }
+}
+
+// 5. Excerpt styling
+.c-post .c-post-excerpt {
+  font-size: var(--font-size-scale-6) !important;
+  line-height: 1.2;
+  font-weight: var(--font-weight-medium);
+  text-align: left;
+  margin: var(--space-24) 0;
+  font-family: var(--font-family-standfirst);
+  
+  @include mq($from: tablet) {
+    font-size: var(--font-size-scale-7) !important;
+  }
+  
+  @include mq($from: desktop) {
+    font-size: var(--font-size-scale-7) !important;
+  }
+}
+
+// Ghost Comments styling
+.c-post-comments {
+  margin-top: var(--space-24);
+  margin-bottom: var(--space-32);
+  
+  // Style the comment count that appears above the comments
+  .c-timestamp {
+    margin-bottom: var(--space-16);
+    display: block;
+  }
+}
+
+// Add some space between the webshare banner and comments
+#ghost-comments {
+  margin-top: var(--space-32);
+}

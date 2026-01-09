@@ -1,0 +1,96 @@
+// ------------------------------------
+// Components > Home Hero
+// ------------------------------------
+
+.c-hero {
+  display: grid;
+
+  @include mq($until: desktop) {
+    > * {
+      margin-top: var(--content-flow);
+    }
+
+    // Order in small screens
+    .left {
+      order: 2;
+    }
+
+    .center {
+      margin-top: 0;
+      order: 1;
+      
+      .c-card__standfirst {
+        font-size: var(--font-size-scale-5) !important;
+        line-height: 1.2;
+        
+        @include mq($from: tablet) {
+          font-size: var(--font-size-scale-6) !important;
+        }
+      }
+    }
+
+    .right {
+      order: 3;
+    }
+  }
+
+  @include mq($from: desktop) {
+    column-gap: var(--grid-gap);
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: minmax(2rem, auto) repeat(2, 1fr);
+
+    .left {
+      grid-column: 1 / span 3;
+      grid-row-start: 1;
+
+      position: relative;
+
+      &:after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: auto;
+        right: var(--border-vertical-offset);
+        border-right: var(--border-width) var(--border-style) var(--color-border-secondary);
+      }
+    }
+
+    .center {
+      grid-column: 4 / span 6;
+      
+      .c-card__standfirst {
+        font-size: var(--font-size-scale-5) !important;
+        line-height: 1.2;
+        
+        @include mq($from: tablet) {
+          font-size: var(--font-size-scale-6) !important;
+        }
+        
+        @include mq($from: desktop) {
+          font-size: var(--font-size-scale-6) !important;
+        }
+      }
+    }
+
+    .right {
+      grid-column: 10 / span 3;
+
+      position: relative;
+
+      &:after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: auto;
+        left: var(--border-vertical-offset);
+        border-right: var(--border-width) var(--border-style) var(--color-border-secondary);
+      }
+
+      .c-teaser .c-byline {
+        color: #000000;
+      }
+    }
+  }
+}

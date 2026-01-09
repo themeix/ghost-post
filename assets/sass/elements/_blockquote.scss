@@ -1,0 +1,13 @@
+// ------------------------------------
+// Elements > Blockquote
+// ------------------------------------
+
+blockquote {
+  font-style: italic;
+  line-height: 1.6;
+
+  &:not(.kg-blockquote-alt) {
+    padding-left: var(--space-20);
+    border-left: var(--space-2) solid var(--color-accent);
+  }
+}

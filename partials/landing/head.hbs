@@ -1,0 +1,31 @@
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{meta_title}}</title>
+
+    {{!-- Include main theme stylesheet with all fonts and typography --}}
+    {{> css/dist/style }}
+
+    {{!-- Facebook Meta Tags --}}
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{@site.title}}">
+    <meta property="og:description" content="{{@site.description}}">
+    <meta property="og:image" content="{{@site.cover_image}}">
+
+    {{ghost_head}}
+
+    <script defer data-domain="livpost.co.uk" src="https://plausible.io/js/script.outbound-links.tagged-events.js"></script>
+    <script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+
+    {{!-- Landing page specific styles --}}
+    <style>
+    /* Override body font to use theme's meta font family for landing page */
+    body {
+        font-family: var(--font-family-meta);
+        background-color: var(--color-background-primary);
+        color: var(--color-text-primary);
+        line-height: 1.6;
+        min-height: 100vh;
+    }
+    </style>
+</head>
